@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LNB Airlines - Employee Dashboard</title>
+    <link rel="stylesheet" href="employee-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- App Shell -->
+    <div class="app-shell">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <div class="logo">
+                    <i class="fas fa-plane"></i>
+                    <span>LNB Airlines</span>
+                </div>
+                <h1 class="page-title">Employee Dashboard</h1>
+            </div>
+            <div class="top-bar-right">
+                <button class="notification-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationBadge">3</span>
+                </button>
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Sarah Johnson</span>
+                        <span class="user-role">Flight Attendant</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item active">
+                        <a href="#home" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#schedule" class="nav-link">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>My Schedule</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#pickup" class="nav-link" id="pickupLink">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Pick Up Shifts</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#drop" class="nav-link" id="dropLink">
+                            <i class="fas fa-minus-circle"></i>
+                            <span>Drop a Shift</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#incentives" class="nav-link">
+                            <i class="fas fa-gift"></i>
+                            <span>Incentives</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#reports" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#settings" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#signout" class="nav-link">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Sign Out</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Quick Actions Row -->
+            <section class="quick-actions">
+                <h2 class="section-title">Quick Actions</h2>
+                <div class="actions-grid">
+                    <div class="action-card" id="pickupAction">
+                        <div class="action-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h3>Pick Up a Shift</h3>
+                        <p>Browse and claim available shifts</p>
+                        <button class="action-btn">View Shifts</button>
+                    </div>
+                    <div class="action-card" id="dropAction">
+                        <div class="action-icon">
+                            <i class="fas fa-minus-circle"></i>
+                        </div>
+                        <h3>Drop a Shift</h3>
+                        <p>Request to drop your upcoming shifts</p>
+                        <button class="action-btn">Drop Shift</button>
+                    </div>
+                    <div class="action-card" id="chatAction">
+                        <div class="action-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>Chat with Assistant</h3>
+                        <p>Get help with scheduling questions</p>
+                        <button class="action-btn">Open Chat</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- My Schedule Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>My Schedule (This Week)</h3>
+                        <a href="#schedule" class="view-all-link">View all</a>
+                    </div>
+                    <div class="schedule-table-container">
+                        <table class="schedule-table" id="myScheduleTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Station</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="myScheduleBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Alerts & Incentives Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Alerts & Incentives</h3>
+                    </div>
+                    <div class="alerts-incentives">
+                        <div class="alerts-column">
+                            <h4>Alerts</h4>
+                            <div class="alerts-list" id="alertsList">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                        <div class="incentives-column">
+                            <h4>Hard-to-staff Incentives</h4>
+                            <div class="incentives-list" id="incentivesList">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Pick Up Shift Modal -->
+    <div class="modal" id="pickupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Pick Up a Shift</h2>
+                <button class="close-btn" id="closePickupModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="locationFilter">Location:</label>
+                        <select id="locationFilter">
+                            <option value="">All Locations</option>
+                            <option value="Gate A">Gate A</option>
+                            <option value="Gate B">Gate B</option>
+                            <option value="Gate C">Gate C</option>
+                            <option value="Terminal 1">Terminal 1</option>
+                            <option value="Terminal 2">Terminal 2</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="dateFilter">Date:</label>
+                        <input type="date" id="dateFilter">
+                    </div>
+                </div>
+                <div class="shifts-table-container">
+                    <table class="shifts-table" id="availableShiftsTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Location</th>
+                                <th>Role</th>
+                                <th>Duration</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="availableShiftsBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drop Shift Modal -->
+    <div class="modal" id="dropModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Drop a Shift</h2>
+                <button class="close-btn" id="closeDropModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="my-shifts-table-container">
+                    <table class="shifts-table" id="myShiftsTable">
+                        <thead>
+                            <tr>
+                                <th>Select</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Location</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="myShiftsBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="reason-input">
+                    <label for="dropReason">Reason for dropping shift:</label>
+                    <textarea id="dropReason" placeholder="Please provide a reason for dropping this shift..." rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="cancelDrop">Cancel</button>
+                    <button class="btn btn-primary" id="confirmDrop">Submit Request</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Drawer -->
+    <div class="chatbot-drawer" id="chatbotDrawer">
+        <div class="chatbot-header">
+            <h3>LNB Assistant</h3>
+            <button class="close-btn" id="closeChatbot">&times;</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    <p>Hi Sarah! I'm your LNB scheduling assistant. How can I help you today?</p>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Type your message...">
+            <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Floating Chatbot Button -->
+    <button class="chatbot-fab" id="chatbotFab">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <script src="employee-script.js"></script>
+</body>
+</html>
