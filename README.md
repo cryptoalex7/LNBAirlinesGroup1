@@ -1,15 +1,15 @@
 # LNB Airlines Staffing and Scheduling System
 
-Welcome to the LNB Airlines Staffing and Scheduling System! This project contains both a .NET web application and standalone HTML pages for demonstration purposes.
+A complete web-based staff portal for airline scheduling and shift management. This project provides a professional interface for employees to manage their schedules, pick up shifts, and communicate with the system.
 
-## 🚀 Quick Access to HTML Pages
+## 🚀 Quick Start
 
-### 1. **Landing Page** - Marketing/Public Page
+### **Entry Point**
 - **File**: `index.html`
-- **Description**: Professional landing page showcasing the LNB Airlines Staffing System
-- **Features**: Hero section, features overview, chatbot demo, responsive design
+- **Description**: Redirects directly to the login page
+- **Flow**: Loading screen → Login page → Employee dashboard
 
-### 2. **Login Page** - Staff Authentication
+### **Login Page** - Staff Authentication
 - **File**: `login.html`
 - **Description**: Secure staff login page with form validation
 - **Features**: Username/password authentication, demo credentials, session management
@@ -17,7 +17,7 @@ Welcome to the LNB Airlines Staffing and Scheduling System! This project contain
   - Username: `sarah.johnson`
   - Password: `demo123`
 
-### 3. **Employee Dashboard** - Staff Portal
+### **Employee Dashboard** - Staff Portal
 - **File**: `employee-dashboard.html`
 - **Description**: Complete staff dashboard for shift management
 - **Features**: Schedule viewing, shift pickup/drop, chatbot, alerts, incentives
@@ -95,16 +95,13 @@ Then visit:
 
 ```
 LNBAirlines_Group_1/
-├── index.html                 # Landing page
-├── styles.css                 # Landing page styles
-├── script.js                  # Landing page JavaScript
+├── index.html                 # Entry point (redirects to login)
 ├── login.html                 # Login page
 ├── login-styles.css           # Login page styles
 ├── login-script.js            # Login page JavaScript
 ├── employee-dashboard.html    # Employee dashboard
 ├── employee-styles.css        # Employee dashboard styles
 ├── employee-script.js         # Employee dashboard JavaScript
-├── LNBAirlines_Deliverable/   # .NET project (basic welcome page)
 └── README.md                  # This file
 ```
 
@@ -128,4 +125,4 @@ For questions or issues with the HTML pages, please refer to the code comments o
 
 ---
 
-**Note**: The .NET project (`LNBAirlines_Deliverable/`) contains a basic welcome page and is separate from the HTML demonstration pages.
+**Note**: This is a pure HTML/CSS/JavaScript project with no external dependencies required.
