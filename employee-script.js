@@ -175,9 +175,12 @@ let selectedDropShiftId = null;
 
 // DOM Content Loaded Event
 document.addEventListener('DOMContentLoaded', function() {
-    initializeDashboard();
-    setupEventListeners();
-    loadDashboardData();
+    // Check if user is logged in first
+    if (checkUserSession()) {
+        initializeDashboard();
+        setupEventListeners();
+        loadDashboardData();
+    }
 });
 
 /**
@@ -232,6 +235,9 @@ function setupEventListeners() {
     
     // Mobile menu (if needed)
     setupMobileMenu();
+    
+    // Sign out functionality
+    setupSignOut();
 }
 
 /**
@@ -684,6 +690,93 @@ function setupAlertClicks() {
  */
 function setupMobileMenu() {
     // Mobile menu functionality can be added here if needed
+}
+
+/**
+ * Setup sign out functionality
+ */
+function setupSignOut() {
+    const signOutLink = document.querySelector('a[href="#signout"]');
+    if (signOutLink) {
+        signOutLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            handleSignOut();
+        });
+    }
+}
+
+/**
+ * Handle sign out
+ */
+function handleSignOut() {
+    // Show confirmation dialog
+    if (confirm('Are you sure you want to sign out?')) {
+        // Clear session data
+        localStorage.removeItem('lnb_user_session');
+        sessionStorage.removeItem('lnb_user_session');
+        
+        // Show success message
+        showToast('You have been signed out successfully', 'info');
+        
+        // Redirect to login page after a short delay
+        setTimeout(() => {
+            window.location.href = 'login.html?message=' + encodeURIComponent('You have been signed out successfully');
+        }, 1000);
+    }
+}
+
+/**
+ * Check if user is logged in
+ */
+function checkUserSession() {
+    const sessionData = localStorage.getItem('lnb_user_session') || sessionStorage.getItem('lnb_user_session');
+    
+    if (!sessionData) {
+        // No session found, redirect to login
+        window.location.href = 'login.html?message=' + encodeURIComponent('Please sign in to access the dashboard');
+        return false;
+    }
+    
+    try {
+        const user = JSON.parse(sessionData);
+        const loginTime = new Date(user.loginTime);
+        const now = new Date();
+        const hoursSinceLogin = (now - loginTime) / (1000 * 60 * 60);
+        
+        // If session is older than 24 hours, redirect to login
+        if (hoursSinceLogin > 24) {
+            localStorage.removeItem('lnb_user_session');
+            sessionStorage.removeItem('lnb_user_session');
+            window.location.href = 'login.html?message=' + encodeURIComponent('Your session has expired. Please sign in again.');
+            return false;
+        }
+        
+        // Update user info in the header if needed
+        updateUserInfo(user);
+        return true;
+    } catch (e) {
+        // Invalid session data, clear and redirect
+        localStorage.removeItem('lnb_user_session');
+        sessionStorage.removeItem('lnb_user_session');
+        window.location.href = 'login.html?message=' + encodeURIComponent('Invalid session. Please sign in again.');
+        return false;
+    }
+}
+
+/**
+ * Update user info in the header
+ */
+function updateUserInfo(user) {
+    const userNameElement = document.querySelector('.user-name');
+    const userRoleElement = document.querySelector('.user-role');
+    
+    if (userNameElement && user.name) {
+        userNameElement.textContent = user.name;
+    }
+    
+    if (userRoleElement && user.role) {
+        userRoleElement.textContent = user.role;
+    }
 }
 
 /**
