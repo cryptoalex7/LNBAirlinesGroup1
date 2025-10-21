@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LNBAirlines_Deliverable")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bbe0dfc0544945072ae6e81cc938cfb6cd9d7e65")]
 [assembly: System.Reflection.AssemblyProductAttribute("LNBAirlines_Deliverable")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LNBAirlines_Deliverable")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

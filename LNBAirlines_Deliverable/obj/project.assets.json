@@ -8,32 +8,24 @@
     "net9.0": []
   },
   "packageFolders": {
-    "C:\\Users\\conno\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "/Users/dominicstrain/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\conno\\OneDrive\\Documents\\GitHub\\LNBAirlines_Group_1\\LNBAirlines_Deliverable\\LNBAirlines_Deliverable.csproj",
+      "projectUniqueName": "/Users/dominicstrain/Desktop/MIS/Csharp/MIS 555 Cloud Computing Main Project/WebApplication1 backup/LNBAirlines_Group_1/LNBAirlines_Deliverable/LNBAirlines_Deliverable.csproj",
       "projectName": "LNBAirlines_Deliverable",
-      "projectPath": "C:\\Users\\conno\\OneDrive\\Documents\\GitHub\\LNBAirlines_Group_1\\LNBAirlines_Deliverable\\LNBAirlines_Deliverable.csproj",
-      "packagesPath": "C:\\Users\\conno\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\conno\\OneDrive\\Documents\\GitHub\\LNBAirlines_Group_1\\LNBAirlines_Deliverable\\obj\\",
+      "projectPath": "/Users/dominicstrain/Desktop/MIS/Csharp/MIS 555 Cloud Computing Main Project/WebApplication1 backup/LNBAirlines_Group_1/LNBAirlines_Deliverable/LNBAirlines_Deliverable.csproj",
+      "packagesPath": "/Users/dominicstrain/.nuget/packages/",
+      "outputPath": "/Users/dominicstrain/Desktop/MIS/Csharp/MIS 555 Cloud Computing Main Project/WebApplication1 backup/LNBAirlines_Group_1/LNBAirlines_Deliverable/obj/",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-      ],
       "configFilePaths": [
-        "C:\\Users\\conno\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "/Users/dominicstrain/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net9.0"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -76,7 +68,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.305/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
